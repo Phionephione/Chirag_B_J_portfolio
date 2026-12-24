@@ -93,8 +93,8 @@ def skills():
 @app.post("/api/contact", status_code=201)
 def contact(payload: ContactIn):
     messages.append(payload.model_dump())
-    api_key = os.getenv("RESEND_API_KEY")
-    to_email = os.getenv("CONTACT_TO_EMAIL", "chiragbj8@gmail.com")
+    api_key = (os.getenv("RESEND_API_KEY") or "").strip()
+    to_email = (os.getenv("CONTACT_TO_EMAIL") or "chiragbj8@gmail.com").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="Email service not configured")
     body = json.dumps({
@@ -108,9 +108,9 @@ def contact(payload: ContactIn):
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             if r.status not in (200, 201):
-                raise HTTPException(status_code=502, detail="Email send failed")
+                raise HTTPException(status_code=502, detail=f"Email send failed: {e.read().decode(errors='ignore')[:300]}")
     except HTTPException:
         raise
     except Exception:
-        raise HTTPException(status_code=502, detail="Email send failed")
+        raise HTTPException(status_code=502, detail=f"Email send failed: {e.read().decode(errors='ignore')[:300]}")
     return {"ok": True, "message": "Message received. Chirag replies fast."}
