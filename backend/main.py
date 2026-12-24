@@ -1,6 +1,6 @@
 """CHIRAG B J portfolio API — Python + FastAPI."""
-import os
-from fastapi import FastAPI
+import os, json, urllib.request, urllib.error
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 
