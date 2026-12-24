@@ -104,7 +104,7 @@ def contact(payload: ContactIn):
         "subject": f"Portfolio message from {payload.name}",
         "text": f"Name: {payload.name}\nEmail: {payload.email}\n\n{payload.message}",
     }).encode()
-    req = urllib.request.Request("https://api.resend.com/emails", data=body, headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
+    req = urllib.request.Request("https://api.resend.com/emails", data=body, headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "ChiragPortfolio/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             if r.status not in (200, 201):
