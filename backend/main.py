@@ -93,4 +93,24 @@ def skills():
 @app.post("/api/contact", status_code=201)
 def contact(payload: ContactIn):
     messages.append(payload.model_dump())
+    api_key = os.getenv("RESEND_API_KEY")
+    to_email = os.getenv("CONTACT_TO_EMAIL", "chiragbj8@gmail.com")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Email service not configured")
+    body = json.dumps({
+        "from": "Portfolio Contact <onboarding@resend.dev>",
+        "to": [to_email],
+        "reply_to": payload.email,
+        "subject": f"Portfolio message from {payload.name}",
+        "text": f"Name: {payload.name}\nEmail: {payload.email}\n\n{payload.message}",
+    }).encode()
+    req = urllib.request.Request("https://api.resend.com/emails", data=body, headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            if r.status not in (200, 201):
+                raise HTTPException(status_code=502, detail="Email send failed")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=502, detail="Email send failed")
     return {"ok": True, "message": "Message received. Chirag replies fast."}
