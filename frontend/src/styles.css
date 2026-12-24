@@ -72,7 +72,7 @@ main{width:min(1180px,100%);margin:0 auto;padding:118px var(--pad) 30px}
 .kicker::after{content:"";height:1px;flex:1;min-width:40px;background:linear-gradient(90deg,var(--line2),transparent)}
 .kicker .r{color:var(--dim);letter-spacing:.08em}
 h1,h2{font-weight:900;letter-spacing:-.025em;line-height:.98;text-transform:uppercase}
-h1{font-size:clamp(2.9rem,8.5vw,6.2rem)}
+h1{font-size:clamp(2.6rem,7vw,5.1rem)}
 h2{font-size:clamp(2.1rem,5.6vw,3.9rem)}
 h1 .serif,h2 .serif{font-family:"Newsreader",serif;font-style:italic;font-weight:500;text-transform:none;letter-spacing:-.01em;
   background:linear-gradient(92deg,var(--cyan),var(--vio) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
