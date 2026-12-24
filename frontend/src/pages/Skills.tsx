@@ -18,16 +18,17 @@ function ContactForm() {
   const [status, setStatus] = useState('');
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const body = { name: fd.get('name'), email: fd.get('email'), message: fd.get('message') };
     setStatus('Sending…');
     try {
       const base = import.meta.env.VITE_API_URL ?? '';
       const r = await fetch(`${base}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const data = await r.json().catch(() => null);
-      if (!r.ok || !data?.ok) throw new Error();
-      setStatus('Message sent. I reply fast.'); e.currentTarget.reset();
-    } catch { setStatus(`Backend offline — email me at ${profile.email}`); }
+      if (!r.ok || !data?.ok) throw new Error(data?.detail || 'Send failed');
+      setStatus('Message sent. I reply fast.'); form.reset();
+    } catch (err) { setStatus(err instanceof Error && err.message !== 'Failed to fetch' ? err.message : `Backend offline — email me at ${profile.email}`); }
   };
   return <form className="contact-form" onSubmit={submit}>
     <input name="name" placeholder="Your name" required autoComplete="name" />
