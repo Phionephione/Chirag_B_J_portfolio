@@ -108,9 +108,11 @@ def contact(payload: ContactIn):
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             if r.status not in (200, 201):
-                raise HTTPException(status_code=502, detail=f"Email send failed: {e.read().decode(errors='ignore')[:300]}")
+                raise HTTPException(status_code=502, detail=f"Email send failed: HTTP {r.status}")
+    except urllib.error.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"Email send failed: {e.read().decode(errors='ignore')[:300]}")
     except HTTPException:
         raise
-    except Exception:
-        raise HTTPException(status_code=502, detail=f"Email send failed: {e.read().decode(errors='ignore')[:300]}")
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Email send failed: {type(e).__name__}: {e}")
     return {"ok": True, "message": "Message received. Chirag replies fast."}
